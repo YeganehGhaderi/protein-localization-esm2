@@ -87,3 +87,16 @@ def test_trainable_state_roundtrip():
         m.weight.zero_()
     load_trainable_state(m, state)
     assert not torch.all(m.weight == 0)             # saved weights were restored
+
+
+def test_mask_region_and_conditions():
+    from src.analysis import make_conditions, mask_region
+    assert mask_region("ACDEFGHIKL", 2, 5) == "ACXXXGHIKL"
+    seq = "ACDEFGHIKLMNPQRSTVWY" * 10                  # length 200
+    conds = make_conditions(seq, width=50)
+    assert set(conds) == {"original", "n_term_masked", "internal_masked", "c_term_masked"}
+    for name, s in conds.items():
+        assert len(s) == len(seq)
+        assert s.count("X") == (0 if name == "original" else 50)
+    assert conds["n_term_masked"][:50] == "X" * 50
+    assert conds["c_term_masked"][-50:] == "X" * 50
