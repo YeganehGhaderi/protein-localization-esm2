@@ -1,6 +1,6 @@
 # Protein Subcellular Localization with Protein Language Models
 
-[![Tests](https://github.com/YeganehGhaderi/protein-localization-esm2/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/YeganehGhaderi/protein-localization-esm2/actions/workflows/tests.yml)
+[![Tests](https://github.com/YeganehGhaderi/protein-localization-esm2/workflows/Tests/badge.svg)](https://github.com/YeganehGhaderi/protein-localization-esm2/actions)
 
 Predicting protein subcellular localization across ten cellular compartments from amino-acid sequences using classical machine learning, convolutional neural networks, and pretrained protein language models.
 
