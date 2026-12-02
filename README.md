@@ -381,8 +381,16 @@ an NVIDIA GeForce RTX 3050 Laptop GPU with 6 GB of VRAM.
 | pytest | 9.2.0 |
 
 These versions describe the local development environment.
-The dependency list in `requirements.txt` remains unpinned
-to allow installation across compatible environments.
+
+The repository provides two dependency files:
+
+- `requirements.txt`: core project dependencies for general installation and CI.
+- `requirements-windows-cuda.txt`: a complete package-version snapshot of the local Windows/CUDA environment, generated using `pip freeze`.
+
+The environment snapshot is provided for reproducibility and reference.
+It is platform-specific and is not intended as a universal installation
+file for Linux or CPU-only environments. Installing the exact CUDA-enabled
+PyTorch build may require the corresponding PyTorch package index.
 
 ### Software testing and continuous integration
 
