@@ -1,5 +1,7 @@
 # Protein Subcellular Localization with Protein Language Models
 
+[![Tests](https://github.com/YeganehGhaderi/protein-localization-esm2/actions/workflows/tests.yml/badge.svg)](https://github.com/YeganehGhaderi/protein-localization-esm2/actions/workflows/tests.yml)
+
 Predicting protein subcellular localization across ten cellular compartments from amino-acid sequences using classical machine learning, convolutional neural networks, and pretrained protein language models.
 
 This project benchmarks four approaches on DeepLoc 1.0, investigates parameter-efficient fine-tuning of ESM-2, and explores the biological relevance of sequence regions through terminal-masking ablation and attention analysis.
@@ -346,7 +348,54 @@ The current GPU notebooks require a CUDA-capable GPU. Model checkpoints, generat
 
 ## Technologies
 
-Python · PyTorch · Hugging Face Transformers · PEFT · XGBoost · scikit-learn · NumPy · pandas · Matplotlib · Jupyter · pytest
+## Experimental environment
+
+The experiments were conducted on a Windows laptop equipped with
+an NVIDIA GeForce RTX 3050 Laptop GPU with 6 GB of VRAM.
+
+### Hardware and runtime
+
+| Component | Specification |
+|---|---|
+| Operating system | Windows |
+| GPU | NVIDIA GeForce RTX 3050 6GB Laptop GPU |
+| GPU memory | 6 GB |
+| Python | 3.13.9 |
+| NVIDIA driver | 610.91 |
+| PyTorch CUDA build | CUDA 13.2 |
+| Mixed precision for LoRA | bfloat16 |
+
+### Software versions
+
+| Library | Version |
+|---|---|
+| PyTorch | 2.15.0+cu132 |
+| Transformers | 5.24.0 |
+| PEFT | 0.22.0 |
+| XGBoost | 3.4.1 |
+| scikit-learn | 1.9.1 |
+| NumPy | 2.5.4 |
+| pandas | 3.1.1 |
+| SciPy | 1.18.1 |
+| Matplotlib | 3.11.2 |
+| pytest | 9.2.0 |
+
+These versions describe the local development environment.
+The dependency list in `requirements.txt` remains unpinned
+to allow installation across compatible environments.
+
+### Software testing and continuous integration
+
+The project includes 12 unit tests covering data processing,
+model components, LoRA parameter-state handling, and sequence
+masking utilities.
+
+GitHub Actions provides automated CPU-based unit testing
+on Ubuntu using Python 3.11.
+
+The CI workflow runs on pushes, pull requests, and manual
+workflow dispatches. GPU training and full benchmark reproduction
+are not part of the CI workflow.
 
 ## References
 
