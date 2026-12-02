@@ -357,3 +357,11 @@ Python · PyTorch · Hugging Face Transformers · PEFT · XGBoost · scikit-lear
 3. Hu, E. J., et al. (2022). LoRA: Low-Rank Adaptation of Large Language Models. ICLR. https://arxiv.org/abs/2106.09685
 
 4. Jain, S., & Wallace, B. C. (2019). Attention is not Explanation. NAACL-HLT. https://doi.org/10.18653/v1/N19-1357
+
+## License
+
+The project code is released under the MIT License.
+See [LICENSE](LICENSE) for details.
+
+Third-party datasets and pretrained models remain
+subject to their respective licenses and terms.
