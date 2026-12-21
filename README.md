@@ -22,6 +22,10 @@ flowchart TD
     G --> H["Accuracy and Macro-F1"]
 ```
 
+## Research Report
+
+[Read the full Independent Research Project Report (PDF)](Protein_Localization_Research_Report_Yeganeh_Ghaderi.pdf)
+
 ## Key findings
 
 - ESM-2 + LoRA achieved **76.5% test accuracy and 0.615 macro-F1** across three training seeds.
