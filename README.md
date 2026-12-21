@@ -6,6 +6,22 @@ Predicting protein subcellular localization across ten cellular compartments fro
 
 This project benchmarks four approaches on DeepLoc 1.0, investigates parameter-efficient fine-tuning of ESM-2, and explores the biological relevance of sequence regions through terminal-masking ablation and attention analysis.
 
+## Experimental Overview
+
+```mermaid
+flowchart TD
+    A["DeepLoc 1.0 protein sequences"] --> B["Data splitting"]
+    B --> C["k-mer + XGBoost"]
+    B --> D["1D CNN"]
+    B --> E["Frozen ESM-2 + MLP"]
+    B --> F["ESM-2 + LoRA"]
+    C --> G["Test evaluation"]
+    D --> G
+    E --> G
+    F --> G
+    G --> H["Accuracy and Macro-F1"]
+```
+
 ## Key findings
 
 - ESM-2 + LoRA achieved **76.5% test accuracy and 0.615 macro-F1** across three training seeds.
